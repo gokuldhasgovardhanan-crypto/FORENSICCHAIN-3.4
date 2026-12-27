@@ -1,0 +1,108 @@
+{
+  "ocr": {
+    "n": 12,
+    "exact": 12,
+    "unresolved": 0,
+    "incorrect": 0
+  },
+  "ocr_hashes": [
+    "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9",
+    "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b"
+  ],
+  "base": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f",
+  "artifact": "d3d404f885b32704fd6a21b21155f7bf7f0feb6f2a4bfece07970876b0e2dbef",
+  "training_code": "6dd444198c6531a80767952fe0032a3fb56ff86fbec790e5390026074d862da6",
+  "seed": 42,
+  "loss": [
+    1.01913,
+    0.43522,
+    0.24816,
+    0.12786,
+    0.08478,
+    0.06938,
+    0.0579,
+    0.04656,
+    0.04188,
+    0.03253,
+    0.03351,
+    0.03007
+  ],
+  "dataset": "Synthetic drawings v1 \u2022 no case files",
+  "epochs": 60,
+  "labels": [
+    "electronics",
+    "jewellery",
+    "keys",
+    "wallet"
+  ],
+  "object_identities": {
+    "train": 80,
+    "validation": 24,
+    "test": 40
+  },
+  "seal_training_normal": 24,
+  "seal_validation_normal": 16,
+  "classification": {
+    "n": 80,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "confusion": [
+      [
+        20,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        20,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        20,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        20
+      ]
+    ]
+  },
+  "pair_threshold": 0.756428062915802,
+  "siamese": {
+    "n": 80,
+    "auc": 0.9931249999999999,
+    "f1": 0.9876543209876543,
+    "confusion": [
+      [
+        39,
+        1
+      ],
+      [
+        0,
+        40
+      ]
+    ]
+  },
+  "patch_threshold": 0.18877741694450378,
+  "patchcore": {
+    "n": 40,
+    "auc": 1.0,
+    "f1": 0.8,
+    "confusion": [
+      [
+        10,
+        10
+      ],
+      [
+        0,
+        20
+      ]
+    ]
+  }
+}

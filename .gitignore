@@ -1,0 +1,11 @@
+**/.env
+**/.env.*
+!**/.env*.example
+**/node_modules/
+**/__pycache__/
+**/.venv/
+**/mlruns/
+**/.vercel/
+**/*.key
+**/*.pem
+**/private-model-export/

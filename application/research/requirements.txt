@@ -1,0 +1,2 @@
+mlflow-skinny==3.18.2
+huggingface_hub==2.8.0

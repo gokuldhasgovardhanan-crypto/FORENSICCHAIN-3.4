@@ -1,0 +1,7 @@
+case,evidence,item,kind,transfer,events,last_event_hash
+SYN26-C01,SYN26-C01-D,Stock reconciliation,digital,locally_confirmed,3,2e77268a1b25acd6591352ce2988f57b1d7c9e4d9aa4fcaa9a74f766bda4308b
+SYN26-C01,SYN26-C01-P,Wristwatch,physical,requested,3,31af7a2a129b313074af96602961a5e0a6cf1dc3cf710f3d78769a90ec6279c6
+SYN26-C02,SYN26-C02-D,Access log,digital,requested,2,4761c2eb1ed5da7ce8e9a18cfdcfc2a4899f373b26799337eec24edc05d6a659
+SYN26-C02,SYN26-C02-P,Key ring,physical,rejected,4,008e6ddbc6bcbaf2f21c1d20063f5c6f044bf8e753edd9a505bdffbd2b91592a
+SYN26-C03,SYN26-C03-D,Dispatch log,digital,rejected,3,ddbe6a7891c2cdc74dc9760cc3d1ee9aecd68e90cc2261d262c9f7178273bb11
+SYN26-C03,SYN26-C03-P,Canvas pouch,physical,locally_confirmed,4,ea94ac4035462d08469e9bbcd5517ccda62487dbf8733295411845800ef1432a

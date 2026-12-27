@@ -1,0 +1,23 @@
+.manual29{width:100%;max-width:920px;margin:auto;min-width:0;white-space:normal;color:#e5eff0;font-weight:400;font-size:14px}
+.mh29,.tip29,.ms29,.login29{display:flex;align-items:center;gap:14px}
+.mh29{justify-content:space-between;flex-wrap:wrap}
+.login29{font-size:13px;align-self:center;margin:6px auto;gap:7px}
+.tip29{margin:18px 0;background:linear-gradient(115deg,#103931,#102024);padding:18px;border:1px solid #24544c;border-radius:8px;color:#def4ef}
+.tip29 svg,.tip29 b{color:var(--cyan);flex:none}
+.ms29{position:relative}.ms29 svg{position:absolute;left:14px;color:var(--muted)}.ms29 input{padding:12px 12px 12px 42px;font-size:15px}
+.manual29 details{margin:10px 0;background:var(--card);border:1px solid var(--edge);border-radius:7px;padding:0 18px}
+.manual29 summary{padding:16px 0;font-size:15px;font-weight:620}
+.manual29 summary::marker{color:var(--cyan)}
+.manual29 summary span{color:var(--cyan);font:11px var(--mono);text-transform:uppercase;letter-spacing:.07em;display:inline-block;width:115px;margin-left:8px}
+.manual29 details[open]{padding-bottom:16px;border-color:#32695d}
+.manual29 ol{margin:0 0 14px;padding:0 0 0 24px;color:#c9d8dd;line-height:1.65;overflow-wrap:anywhere}
+.manual29 li{padding:5px 0 5px 6px}.manual29 li::marker{font:13px var(--mono);color:var(--cyan)}
+.manual29 .note{flex-wrap:nowrap;align-items:start;margin:4px 0 12px}
+.help29{width:min(720px,96vw);max-width:96vw;max-height:88svh;background:#091215;border:1px solid #447568;color:white;border-radius:10px;padding:0 22px 18px;white-space:normal;overscroll-behavior:contain}
+.help29::backdrop{background:#020708cc}
+.help29 .close29{position:sticky;top:8px;margin:8px 0 0 auto;display:flex;z-index:2}
+.help29 .manual29 div{display:block}
+.help29 .tip29 svg{display:none}
+.help29 .tabs button{margin:3px}
+body:has(.help29[open]){overflow:hidden}
+@media(max-width:720px){.manual29 summary span{display:none}.manual29 details{padding-inline:12px}.help29{padding-inline:12px}.header-tools{gap:3px}.manual29 h1{font-size:26px}.ms29 input{font-size:16px}.manual29 .note span{grid-column:2}.manual29 .tabs{display:flex}.header-tools .manual29 .tabs{display:flex}}

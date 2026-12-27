@@ -1,0 +1,196 @@
+{
+  "channel": "fc2channel",
+  "contract": "fc2_anchors",
+  "evidence": "c3dd96dd-f551-42ec-9af5-1e2ec82311a5",
+  "msps": [
+    "PoliceMSP",
+    "LabMSP",
+    "JudiciaryMSP"
+  ],
+  "custody": [
+    {
+      "stage": "EVIDENCE_REGISTERED",
+      "tx_id": "d8c9a085a3a0c1e188420c8a501cfdf9889c3ee5fd9985ea6d2831e43394624d",
+      "time_ms": 612.7,
+      "digest": "3724bc502736bb00a42604e0359db072e8bb0402e0c7b4b244b78fb5eae726cc",
+      "event_id": "b4d62559-50fa-4414-bfa6-99d9ed04f277"
+    },
+    {
+      "stage": "TRANSFER_REQUESTED",
+      "tx_id": "9e2cde71d89670a7142fe3814274eb5ede06669a7f02a9501de47fb821df5706",
+      "time_ms": 542.24,
+      "digest": "fdf7ccbee6e6bdf56fd9c3066956deab5f39ea046b8ff4a0f6a489789b50dfe9",
+      "event_id": "643a8b48-3aff-4a9f-95c3-1e9ffdd38c57"
+    },
+    {
+      "stage": "TRANSFER_ACCEPTED_PENDING_LEDGER",
+      "tx_id": "8bdfb91f728ff7a534e8cff2ef576a2018f83112a4517fd79545b9536006cb6e",
+      "time_ms": 546.48,
+      "digest": "51fedc1677b24b2ec4d4f1132aeb7100696f697b493617557725adcbe5d5a519",
+      "event_id": "b1e89c78-3364-4a5a-a60c-38c55083d61f"
+    }
+  ],
+  "verification": {
+    "events": 3,
+    "verified": 3,
+    "replicas": 3,
+    "status": "VERIFIED"
+  },
+  "replay_returned_original": true,
+  "altered_digest_rejected": true,
+  "benchmark": {
+    "sample": [
+      {
+        "org": "police",
+        "tx_id": "18fdc741eba89e555ab2ae652bc332ff0d5051e06bb7cf59b3913a31a7404d5f",
+        "ms": 526.18,
+        "event_id": "9b306fe4-04d3-4b0d-a4b1-16c6403040aa"
+      },
+      {
+        "org": "lab",
+        "tx_id": "811986ef51502cacdb74a8b40ecf3e733d2cee0dcefcd48d73bbbf0c24574f91",
+        "ms": 526.08,
+        "event_id": "e465e040-d256-4e50-ae60-b7014327580a"
+      },
+      {
+        "org": "police",
+        "tx_id": "f5ab9439f56c2c8bc0d0244c3a17b8e7d20a56bc5aeb4a4ff21854b297fafa53",
+        "ms": 526.22,
+        "event_id": "24775f3f-c429-45f1-ba84-b861ad5373a0"
+      },
+      {
+        "org": "lab",
+        "tx_id": "0e7c2f32bfd2433d2042c770595541e763b57b1d2423834bca28795afe5f3602",
+        "ms": 562.05,
+        "event_id": "857514b7-56c0-410b-a3c2-2394d7c291f5"
+      },
+      {
+        "org": "police",
+        "tx_id": "99899b3245e485dce9d35ab1b33ba3966c998c60cf763b503cd066953cec5d4a",
+        "ms": 531.95,
+        "event_id": "327e8955-43bb-4cc2-a623-a6e0aa13d24a"
+      },
+      {
+        "org": "lab",
+        "tx_id": "e6a19341f9688c4b677c8b0fea142d2e698079b57b83d06e0654326b3402e7d9",
+        "ms": 541.15,
+        "event_id": "444d4c17-6f4a-4da8-8641-08f36b955307"
+      },
+      {
+        "org": "police",
+        "tx_id": "0a1cb21b3cfd65d92757e84ce48bbe547f32a17e68bb377d5ce2b90f2185f119",
+        "ms": 529.45,
+        "event_id": "5ff9d788-fd3d-49e0-a0c8-fe2165a7f0eb"
+      },
+      {
+        "org": "lab",
+        "tx_id": "96c721125d155d3c0d4cbf40f7fac3d4aebbf69c707538b5328ee77c18ef49b8",
+        "ms": 535.03,
+        "event_id": "86695741-a08b-4c63-aae9-0f32a8386f94"
+      },
+      {
+        "org": "police",
+        "tx_id": "5926eb29f5396ce43d7a7999136faafbab6e28b2c765a78ffbcd84ecb70f278a",
+        "ms": 528.85,
+        "event_id": "b127c720-53e1-4fcf-adf1-44027e4273ba"
+      },
+      {
+        "org": "lab",
+        "tx_id": "3ddc8fe88b73c62c8bad42b50855c29a42b4d49aac47b7b3c0d97874bda52f64",
+        "ms": 528.86,
+        "event_id": "cf21df37-42f5-44a1-8cd3-0bea33f1016e"
+      },
+      {
+        "org": "police",
+        "tx_id": "b792c7fd8d2cdaf7ea58262934f5e4cbc9ba1833df41fc5e60748914501c003e",
+        "ms": 527.97,
+        "event_id": "96c4268a-f481-401f-a956-bd234c9bac90"
+      },
+      {
+        "org": "lab",
+        "tx_id": "ff955dbaec24b9f0d1da865b12fdba5adfd1de255b52a95f3a1023bc802295b7",
+        "ms": 530.65,
+        "event_id": "f2d305c9-8e6a-434a-9e62-ff4f9348b4a9"
+      },
+      {
+        "org": "police",
+        "tx_id": "85024bb5ffc7fd3cdb70f78fdf077ddc80466dcd024787bc3ebc5948e434b5fd",
+        "ms": 528.99,
+        "event_id": "08f4d50c-dfd3-4b97-877d-3d38fe293e01"
+      },
+      {
+        "org": "lab",
+        "tx_id": "cb5abeb1c747647641531472323154a8392caa158484741bf6997909e169fee3",
+        "ms": 528.98,
+        "event_id": "6df2b217-e726-43af-a2d8-6df508524fa4"
+      },
+      {
+        "org": "police",
+        "tx_id": "be5c647b089515808cd11dd25dfd9076147d998e465a7b496284ddcf87d21780",
+        "ms": 532.82,
+        "event_id": "28931e0b-33e1-47fa-bee0-dde39f0c4e3e"
+      },
+      {
+        "org": "lab",
+        "tx_id": "fa64f4e29a7dd5f42a2fafe3df2f87da9db08a6d39382b2df22738484a366a97",
+        "ms": 532.67,
+        "event_id": "b1cb9200-3477-4e3c-be7d-ab6f755854b5"
+      },
+      {
+        "org": "police",
+        "tx_id": "8b83596e52d77ee39c3baf390adf573d88afea7c8234a6c50d8eb2aeb44c5f7b",
+        "ms": 529.17,
+        "event_id": "91ea9090-9fa3-443c-b4ac-7c48d101f53e"
+      },
+      {
+        "org": "lab",
+        "tx_id": "a7ab715f37fa26b9beb40727254fd5d1e1898cb901dd99f083c868496df7d3b3",
+        "ms": 528.87,
+        "event_id": "10b2b975-5a65-4854-8744-25f3a10698d1"
+      },
+      {
+        "org": "police",
+        "tx_id": "bb3b111b34076d3ef0c7f0c77aa2be60b07b38644252a7b2218f40d13900b713",
+        "ms": 540.35,
+        "event_id": "98408b03-7481-49f9-8fa5-d852ebcdc1f1"
+      },
+      {
+        "org": "lab",
+        "tx_id": "f233591fd4dc9fdb18970d7a76828439a986b0ffa72436db30c6afe3e957bd0b",
+        "ms": 552.02,
+        "event_id": "af359526-6fbf-4b64-ae43-89ae38d38f97"
+      },
+      {
+        "org": "police",
+        "tx_id": "7533fb7b3193ec508a7f190fb3823f05a2ecf38d558a09c2da4bf170d71b1f2e",
+        "ms": 528.87,
+        "event_id": "56485d2f-4755-4b21-bc80-40b2afdf4783"
+      },
+      {
+        "org": "lab",
+        "tx_id": "85f855c5a1a5fcfe099a443e852d2a9e73b1bc22eea9aeb08dc153f4babe21d2",
+        "ms": 527.75,
+        "event_id": "5bc59ed3-03a2-4244-bf66-3797e1963158"
+      },
+      {
+        "org": "police",
+        "tx_id": "b6f0c8162f9d53a363708e4f9925bdc8462ec6fbd218407ea6c2324a3fed2b1e",
+        "ms": 528.35,
+        "event_id": "62c1c6eb-ff71-4d7e-9120-233c131530b9"
+      },
+      {
+        "org": "lab",
+        "tx_id": "c80784c948181eecc9a03f0da63d55983392557ccc57ffc28931267856a2edbc",
+        "ms": 536.02,
+        "event_id": "5fd6a239-0a6b-45d2-89ee-59bcb28376cf"
+      }
+    ],
+    "elapsed_seconds": 12.7904,
+    "commits": 24,
+    "throughput": 1.876,
+    "median_ms": 529.08,
+    "p95_ms": 552.02,
+    "maximum_ms": 562.05,
+    "minimum_ms": 526.08
+  }
+}

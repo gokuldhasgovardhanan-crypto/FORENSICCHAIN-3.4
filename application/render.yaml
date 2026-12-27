@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: forensicchain-web
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.render
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: FC2_AUTH_PROVIDER
+        value: supabase
+      - key: FC2_LOCAL_HTTP
+        value: "0"
+      - key: FC2_ALLOW_LOCAL_CUSTODY
+        value: "0"
+      - key: FC2_QUEUE_FABRIC
+        value: "1"
+      - key: FC2_WEB_ONLY
+        value: "1"
+      - key: FC2_PUBLISHABLE_KEY
+        value: "sb_publishable_urtDU04f8PRSFT_Y_3tZ5g_T1z-9a13"
+      - key: FC2_DATABASE_URL
+        sync: false
+      - key: FC2_VAULT_KEY
+        sync: false

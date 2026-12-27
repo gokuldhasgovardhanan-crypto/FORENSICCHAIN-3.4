@@ -1,0 +1,4 @@
+SYNTHETIC TEST DATA ONLY
+SYN26-C03
+parcel,route,scan
+P-03,Training Lane,received

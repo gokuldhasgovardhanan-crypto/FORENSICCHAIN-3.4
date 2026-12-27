@@ -1,0 +1,30 @@
+name: forensicchain-supabase
+services:
+  api:
+    volumes: ["lab23:/home/analyst/.fc23-runs"]
+    build: .
+    image: forensicchain-supabase:3.4
+    env_file: .env.supabase
+    environment: &settings
+      FC2_AUTH_PROVIDER: supabase
+      FC2_EMAIL_OTP: "${FC2_EMAIL_OTP:-0}"
+      FC2_QUEUE_FABRIC: "1"
+      FC2_LOCAL_HTTP: "1"
+      FC2_ALLOW_LOCAL_CUSTODY: "0"
+    ports: ["127.0.0.1:8100:8000"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health',timeout=8)"]
+      interval: 12s
+      timeout: 10s
+      retries: 5
+  worker:
+    image: forensicchain-supabase:3.4
+    command: ["python","-m","backend.worker"]
+    env_file: [.env.supabase, .env.archive]
+    environment: *settings
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  lab23:

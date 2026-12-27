@@ -1,0 +1,62 @@
+{
+  "scope": "Synthetic, deterministic software fixtures only; no model accuracy",
+  "seal_unchanged": {
+    "state": "VISUALLY_CONSISTENT",
+    "ssim": 1.0,
+    "changed_fraction": 0.0
+  },
+  "seal_changed": {
+    "state": "POTENTIAL_VISIBLE_CHANGE",
+    "ssim": 0.9417,
+    "changed_fraction": 0.0812
+  },
+  "object_identical": {
+    "state": "VISUALLY_CONSISTENT",
+    "ssim": 1.0,
+    "changed_fraction": 0.0
+  },
+  "object_different": {
+    "state": "POTENTIAL_MISMATCH",
+    "ssim": 0.664,
+    "changed_fraction": 0.3208
+  },
+  "condition_change": {
+    "state": "POTENTIAL_VISIBLE_CHANGE",
+    "ssim": 0.9511,
+    "changed_fraction": 0.0413
+  },
+  "low_quality": {
+    "state": "RECAPTURE",
+    "issues": [
+      "POSSIBLE_BLUR",
+      "OVEREXPOSED_OR_GLARE",
+      "LOW_CONTRAST_OR_OBSTRUCTION"
+    ],
+    "width": 320,
+    "height": 320,
+    "laplacian_variance": 0.0,
+    "dark_fraction": 0.0,
+    "bright_fraction": 1.0,
+    "contrast_p95_p5": 0.0,
+    "limitations": [
+      "Does not prove the required region is unobstructed"
+    ]
+  },
+  "optional_ocr": {
+    "outcome": "MATCH",
+    "source": "TESSERACT",
+    "serial": "FC-DEMO100",
+    "registered": "FC-DEMO100",
+    "confidence": 90.3,
+    "ocr_bounds_thumbnail": [
+      81,
+      190,
+      372,
+      40
+    ],
+    "ocr_thumbnail_size": [
+      560,
+      420
+    ]
+  }
+}

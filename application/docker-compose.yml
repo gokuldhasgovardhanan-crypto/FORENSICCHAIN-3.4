@@ -1,0 +1,68 @@
+name: forensicchain-v2
+services:
+  postgres:
+    image: postgres:17.10-bookworm
+    environment:
+      POSTGRES_DB: forensicchain
+      POSTGRES_PASSWORD: ${FC2_DB_ADMIN_PASSWORD:?Run python scripts/local_env.py first}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d forensicchain"]
+      interval: 3s
+      retries: 20
+  migrate:
+    build: .
+    image: forensicchain-v2-local:3.4
+    command: ["python","-m","scripts.setup","migrate"]
+    environment:
+      FC2_ADMIN_DSN: postgresql://postgres:${FC2_DB_ADMIN_PASSWORD}@postgres:5432/forensicchain
+      FC2_ROLE_PASSWORD: ${FC2_DB_APP_PASSWORD:?Run python scripts/local_env.py first}
+    depends_on:
+      postgres:
+        condition: service_healthy
+  backend:
+    volumes: ["lab23:/home/analyst/.fc23-runs"]
+    build: .
+    image: forensicchain-v2-local:3.4
+    environment: &runtime
+      FC2_DATABASE_URL: postgresql://fc2_runtime:${FC2_DB_APP_PASSWORD}@postgres:5432/forensicchain
+      FC2_VAULT_KEY: ${FC2_VAULT_KEY:?Run python scripts/local_env.py first}
+      FC2_LOCAL_HTTP: "1"
+      FC2_AUTH_PROVIDER: local
+      FC2_ALLOW_LOCAL_CUSTODY: "${FC2_ALLOW_LOCAL_CUSTODY:-1}"
+      FC2_FABRIC_URL: "${FC2_FABRIC_URL:-}"
+      FC2_GATEWAY_TOKEN: "${FC2_GATEWAY_TOKEN:-}"
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health',timeout=3)"]
+      interval: 10s
+      retries: 5
+    restart: unless-stopped
+  worker:
+    image: forensicchain-v2-local:3.4
+    command: ["python","-m","backend.worker"]
+    environment: *runtime
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+  seed:
+    profiles: ["demo"]
+    image: forensicchain-v2-local:3.4
+    command: ["python","-m","scripts.setup","seed"]
+    environment:
+      <<: *runtime
+      FC2_ENABLE_DEMO_SEED: "1"
+      FC2_INCLUDE_SYN26: "1"
+      FC2_INCLUDE_SYN22: "1"
+      FC2_DEMO_SEED_PASSWORD: "${FC2_DEMO_SEED_PASSWORD:-}"
+    depends_on:
+      backend:
+        condition: service_healthy
+volumes:
+  lab23:
+  pgdata:

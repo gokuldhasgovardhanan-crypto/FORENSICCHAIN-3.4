@@ -1,0 +1,10 @@
+--- a/core/peer/config.go
++++ b/core/peer/config.go
+@@ -345,6 +345,7 @@
+ 		return "", errors.Errorf("peer.address isn't in host:port format: %s", peerAddress)
+ 	}
+ 
++ if host == "127.0.0.1" && !viper.GetBool("peer.addressAutoDetect") {return peerAddress,nil}
+ 	localIP, err := getLocalIP()
+ 	if err != nil {
+ 		peerLogger.Errorf("local IP address not auto-detectable: %s", err)

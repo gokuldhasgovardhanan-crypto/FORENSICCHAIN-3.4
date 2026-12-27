@@ -1,0 +1,1 @@
+Synthetic comparison only. This deliberately differs from the registered incident note.

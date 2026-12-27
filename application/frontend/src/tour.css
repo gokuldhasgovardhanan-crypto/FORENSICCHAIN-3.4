@@ -1,0 +1,52 @@
+@font-face{font-family:Manrope;src:url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2');font-weight:100 700;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2');font-weight:500;font-display:swap}
+:root{font-size:15px}
+h1,h2,h3,.brand b,.primary,.manual29 summary,.tour30 b{font-family:Manrope,system-ui,sans-serif;font-weight:750}
+nav a,.tile span,label,.table-row,.secondary{font-size:14px}
+code,pre,.hash code,.anchor24 code{font-family:var(--mono)}
+.start30{display:flex;align-items:center;gap:10px;color:#9af2de;border:1px solid #29665e;background:linear-gradient(100deg,#123932,#11282a);padding:10px 13px;border-radius:7px;margin-top:18px;font-weight:650}
+.start30:hover{background:#19463d}
+.start30 svg:last-child{margin-left:auto}
+aside .start30+.nav-caption{margin-top:17px}
+.tour30{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:none;padding:0;border:0;color:#effafa;overflow:hidden}
+.tour30::backdrop{background:transparent}
+body:has(.tour30[open]){overflow:hidden}
+.focus30{position:fixed;border-radius:9px;outline:2px solid #6af7d5;box-shadow:0 0 0 200vmax #01090dc9;pointer-events:none}
+.panel30{position:fixed;width:min(410px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;border-radius:15px;border:1px solid #39625e;background:linear-gradient(145deg,#163231,#101c21 47%);padding:21px;box-shadow:0 16px 60px #0007}
+.bar30,.foot30,.actions30,.ask30{display:flex;align-items:center;gap:9px}
+.bar30,.foot30{justify-content:space-between}
+.bar30 span{font:12px var(--mono);color:#86eed5;letter-spacing:.09em}
+.bar30 svg{vertical-align:middle}
+.panel30 h2{margin:15px 0 8px;font-size:23px;letter-spacing:-.03em}
+.panel30 p{color:#c5d6d8;overflow-wrap:anywhere}
+.panel30 .icon{min-height:32px}
+.panel30 progress{margin:16px 0 0;height:4px;width:100%;display:block;accent-color:var(--cyan)}
+.panel30 progress::-webkit-progress-value{background:#6ce8c9}
+.foot30{margin-top:18px}
+.foot30 small{color:#afc3c7;font:12px var(--mono)}
+.ask30{border-top:1px solid #2a4046;margin-top:18px;padding-top:16px}
+.ask30 input{font-size:16px}
+.panel30 .fine{font-size:12px;margin-top:7px}
+.panel30 .back30{padding:5px 0;color:var(--cyan);background:none;border:none;font-size:13px;margin-top:10px}
+@media(max-width:500px){.panel30{padding:15px}.panel30 h2{font-size:20px}.panel30 p{font-size:14px}.actions30{gap:6px}.item-title small{font-size:10px}}
+.tourKeys,.shortcut31{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
+.tourKeys{justify-content:space-between;margin-top:14px}
+.tourKeys .back30{margin:0}
+.shortcut31{margin:0 0 17px;gap:12px 20px}
+.shortcut31 kbd{background:#19282c;border:1px solid #354c50;border-bottom-width:2px;padding:2px 6px;border-radius:4px;color:#b1f3e5;font:12px var(--mono)}
+.copy31{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;max-width:100%;min-width:0}
+.copy31 .secondary{font-size:13px;padding:6px 10px;min-height:32px}
+.copy31 input{font:12px var(--mono);width:100%}
+.methods32,.actions32{display:flex;align-items:center;gap:4px}
+.methods32{margin-top:16px;background:#081214;border:1px solid #2c4146;padding:4px;border-radius:9px}
+.methods32 button{flex:1;color:#b2c7ca;font-size:14px;font-weight:600;background:none;padding:9px 2px;border:1px solid transparent;border-radius:6px}
+.methods32 button[aria-pressed=true]{background:#10372e;color:#8effd9;border-color:#306454}
+.methods32 svg{margin-right:4px}
+.actions32{justify-content:space-between;flex-wrap:wrap}
+.actions32 .quiet{padding:4px;font-size:13px}
+.notice32{padding:13px;background:#102c2b;border-left:3px solid var(--cyan);color:#c3dedb;font-size:14px;overflow-wrap:anywhere}
+.notice32 b{color:var(--cyan)}
+.gate25{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)}
+.access25 .otp32{font:20px var(--mono);letter-spacing:.2em}
+.otp32::placeholder{letter-spacing:normal;font-size:15px}

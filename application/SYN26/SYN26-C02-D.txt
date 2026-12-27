@@ -1,0 +1,4 @@
+SYNTHETIC TEST DATA ONLY
+SYN26-C02
+time,door,status
+10:05,Archive,opened

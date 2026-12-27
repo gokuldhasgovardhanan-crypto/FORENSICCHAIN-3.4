@@ -1,0 +1,108 @@
+{
+  "kind": "synthetic",
+  "model": "MobileNetV3 Small / PatchCore",
+  "base_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f",
+  "device": "cpu",
+  "torch": "2.8.0+cpu",
+  "seed": 42,
+  "memory_patches": 512,
+  "intact_training_views": 270,
+  "dataset_sha256": "171dec4d148f861c6eacf3513e5fd48a9000ef714531d85d5c233bb5557f7250",
+  "artifact_sha256": "ba5b879ceab9922b4eee6aa07e5122d84c3d9ee6578cf985d7c16361a8d426e2",
+  "study_sha256": "b27a80dc751f60b72004a9bcf6785fa589599832bee845d72f4edc6533652bab",
+  "views": 900,
+  "items": {
+    "train": 90,
+    "validation": 30,
+    "test": 30
+  },
+  "timing_ms_per_view_both_models": 3.7173921388886004,
+  "validation": {
+    "threshold": 0.4743671417236328,
+    "n": 180,
+    "intact": 90,
+    "altered": 90,
+    "alarms": 0,
+    "misses": 0,
+    "fpr": 0.0,
+    "fnr": 0.0,
+    "f1": 1.0,
+    "auc": 1.0,
+    "confusion": [
+      [
+        90,
+        0
+      ],
+      [
+        0,
+        90
+      ]
+    ]
+  },
+  "original": {
+    "threshold": 0.18877741694450378,
+    "n": 180,
+    "intact": 90,
+    "altered": 90,
+    "alarms": 90,
+    "misses": 0,
+    "fpr": 1.0,
+    "fnr": 0.0,
+    "f1": 0.6666666666666666,
+    "auc": 0.9981481481481482,
+    "confusion": [
+      [
+        0,
+        90
+      ],
+      [
+        0,
+        90
+      ]
+    ]
+  },
+  "recalibrated": {
+    "threshold": 0.57410878688097,
+    "n": 180,
+    "intact": 90,
+    "altered": 90,
+    "alarms": 8,
+    "misses": 0,
+    "fpr": 0.08888888888888889,
+    "fnr": 0.0,
+    "f1": 0.9574468085106383,
+    "auc": 0.9981481481481482,
+    "confusion": [
+      [
+        82,
+        8
+      ],
+      [
+        0,
+        90
+      ]
+    ]
+  },
+  "candidate": {
+    "threshold": 0.4743671417236328,
+    "n": 180,
+    "intact": 90,
+    "altered": 90,
+    "alarms": 0,
+    "misses": 0,
+    "fpr": 0.0,
+    "fnr": 0.0,
+    "f1": 1.0,
+    "auc": 1.0,
+    "confusion": [
+      [
+        90,
+        0
+      ],
+      [
+        0,
+        90
+      ]
+    ]
+  }
+}
