@@ -63,6 +63,15 @@ def send_link(email):
         challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
         nonce = token_bytes(12)
         sealed = nonce + box().encrypt(nonce, verifier.encode(), context(uid))
+        # Commit the encrypted PKCE verifier before requesting mail. Otherwise a successful
+        # provider send followed by a database failure yields an unusable reset link.
+        # Keep this short-lived verifier if the network outcome is uncertain: delivery may
+        # have succeeded even if its response was lost. A later request replaces it.
+        with db() as conn:
+            conn.execute("delete from password_recovery where expires_at<=now()")
+            conn.execute("""insert into password_recovery(user_id,sealed,expires_at)
+                values (%s,%s,now()+interval '1 hour') on conflict(user_id)
+                do update set sealed=excluded.sealed, expires_at=excluded.expires_at""", (uid,sealed))
         with httpx.Client(base_url=provider.ORIGIN,timeout=8,follow_redirects=False) as client:
             result = client.post("/auth/v1/recover", params={"redirect_to":destination()},
                 headers={"apikey":provider.key()}, json={"email":email, "code_challenge":challenge,
@@ -71,10 +80,6 @@ def send_link(email):
                 log.warning("Recovery mail was not accepted (HTTP %d)", result.status_code)
                 return
         with db() as conn:
-            conn.execute("delete from password_recovery where expires_at<=now()")
-            conn.execute("""insert into password_recovery(user_id,sealed,expires_at)
-                values (%s,%s,now()+interval '1 hour') on conflict(user_id)
-                do update set sealed=excluded.sealed, expires_at=excluded.expires_at""", (uid,sealed))
             audit(conn,None,uid,"PASSWORD_RECOVERY_REQUESTED")
     except Exception as exc:
         # Never print request bodies, codes, email addresses, or identity-provider responses.

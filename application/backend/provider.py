@@ -40,6 +40,14 @@ def _exchange(email,path,payload):
         with httpx.Client(base_url=ORIGIN,timeout=8,follow_redirects=False) as client:
             token=client.post(path,headers=headers,json=payload)
             if token.status_code in (400,403,422):return None
+            if token.status_code==401:
+                # A provider 401 can also mean an invalid API key; do not hide infrastructure errors.
+                try:
+                    code=token.json().get("error_code") or token.json().get("code")
+                except (ValueError,AttributeError):
+                    code=None
+                if code in ("invalid_credentials","otp_expired","email_not_confirmed"):
+                    return None
             if token.status_code==429:raise HTTPException(429,"Sign-in rate limit reached")
             token.raise_for_status()
             data=token.json()

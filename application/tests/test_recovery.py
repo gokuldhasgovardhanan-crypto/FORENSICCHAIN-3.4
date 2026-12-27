@@ -37,6 +37,7 @@ class Connection:
         self.sent.append(req)
         assert req.url.host=="ubsimocadhuendyvyyvm.supabase.co"
         if req.url.path.endswith("/recover"):
+            assert self.row is not None, "Encrypted verifier must exist before provider mail request"
             assert req.url.params['redirect_to']==origin+"/reset-password"
             assert b'code_challenge' in req.content and b'code_verifier' not in req.content
         if req.url.path.endswith("/token"):
@@ -100,3 +101,30 @@ def test_rejection(setup,reason,monkeypatch):
     assert not any(v.method=='PUT' for v in c.sent)
     assert not any('delete from sessions' in q for q in c.sql)
     assert code not in result.text and password not in result.text
+
+
+def test_verifier_storage_failure_does_not_send(setup,monkeypatch):
+    cl,c=setup
+    execute=c.execute
+    def fail_on_store(sql,params=None):
+        if "insert into password_recovery" in sql:
+            raise RuntimeError("test database failure")
+        return execute(sql,params)
+    monkeypatch.setattr(c,"execute",fail_on_store)
+    assert cl.post(prefix+'request',json={'email':email}).status_code==202
+    assert not c.sent
+    assert c.row is None
+
+
+def test_accepted_mail_survives_audit_failure(setup,monkeypatch):
+    cl,c=setup
+    execute=c.execute
+    def fail_on_audit(sql,params=None):
+        if "insert into activity" in sql:
+            raise RuntimeError("test audit failure")
+        return execute(sql,params)
+    monkeypatch.setattr(c,"execute",fail_on_audit)
+    assert cl.post(prefix+'request',json={'email':email}).status_code==202
+    assert len(c.sent)==1 and c.row is not None
+    monkeypatch.setattr(c,"execute",execute)
+    assert cl.post(prefix+'complete',json=payload).status_code==204
